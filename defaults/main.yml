@@ -1,0 +1,10 @@
+---
+# Fill this structure with values from "usbguard list-devices" command
+usbguard_config:
+# - id:
+#   serial:
+#   name:
+#   hash:
+#   parent-hash:
+#   with-interface:
+#   connect-type: hotplug

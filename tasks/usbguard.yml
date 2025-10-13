@@ -1,0 +1,23 @@
+# Copyright (C) 2025 Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: MIT
+
+---
+
+- name: "Be sure usbguard is installed (APT based)"
+  ansible.builtin.apt:
+    pkg: 'usbguard'
+    state: present
+  when: ansible_pkg_mgr == 'apt'
+  become: true
+  tags:
+    - install
+
+- name: "Be sure usbguard is configured"
+  ansible.builtin.template:
+    src: rules.conf.j2
+    dest: /etc/usbguard/rules.d/usb.conf
+    mode: '0644'
+  become: true
+  tags:
+    - conf

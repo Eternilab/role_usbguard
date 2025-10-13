@@ -1,0 +1,13 @@
+{#
+Copyright (C) 2025 Eternilab <support@eternilab.com>
+
+SPDX-License-Identifier: MIT
+#}
+
+#
+# {{ ansible_managed }}
+#
+
+{% for usb in usbguard_config %}
+allow id {{ usb.id }} serial "{{ usb.serial }}" name "{{ usb.name }}" hash "{{ usb.hash }}=" parent-hash "{{ usb.parent-hash }}" with-interface {{ usb.with-interface }} with-connect-type "{{ usb.connect-type }}"
+{% endfor %}

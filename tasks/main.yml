@@ -1,0 +1,9 @@
+# Copyright (C) 2025 Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: MIT
+
+---
+- name: "Handle the usbguard role"
+  ansible.builtin.import_tasks: usbguard.yml
+  tags:
+    - usbguard

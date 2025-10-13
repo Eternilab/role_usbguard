@@ -1,0 +1,23 @@
+# Copyright (C) 2025 Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: MIT
+
+---
+dependencies: []
+
+galaxy_info:
+  role_name: usbguard
+  namespace: eternilab
+  author: "Sylvain Leroy <sylvain.leroy@eternilab.com>"
+  description: usbguard est un outil pour gérer une politique d'autorisation de périphériques USB
+  min_ansible_version: "2.18"
+  company: "Eternilab"
+  license: "MIT"
+  platforms:
+    - name: Debian
+      versions:
+        - all
+  galaxy_tags:
+    - usbguard
+    - usb
+    - security

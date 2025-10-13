@@ -1,0 +1,8 @@
+# Copyright (C) 2025 Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: MIT
+
+*~
+#*#
+.galaxy_install_info
+.ansible/
