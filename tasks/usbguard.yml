@@ -6,8 +6,8 @@
 
 - name: "Be sure usbguard is installed (APT based)"
   ansible.builtin.apt:
-    pkg: 'usbguard'
-    state: present
+    name: "{{ usbguard_apt_packages }}"
+    state: "{{ usbguard_apt_state }}"
   when: ansible_pkg_mgr == 'apt'
   become: true
   tags:
@@ -17,7 +17,8 @@
   ansible.builtin.template:
     src: rules.conf.j2
     dest: /etc/usbguard/rules.d/usb.conf
-    mode: '0644'
+    mode: '0600'
   become: true
+  when: usbguard_config is defined
   tags:
     - conf

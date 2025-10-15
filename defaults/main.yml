@@ -1,10 +1,16 @@
 ---
+usbguard_apt_packages:
+  - usbguard
+  - usbguard-notifier
+usbguard_apt_state: latest
+
 # Fill this structure with values from "usbguard list-devices" command
-usbguard_config:
-# - id:
-#   serial:
-#   name:
-#   hash:
-#   parent-hash:
-#   with-interface:
-#   connect-type: hotplug
+# usbguard_config:
+#   - policy: allow
+#     id:
+#     serial:
+#     name:
+#     hash:
+#     parent_hash:
+#     with_interface:
+#     connect_type:

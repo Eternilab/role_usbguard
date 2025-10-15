@@ -9,5 +9,5 @@ SPDX-License-Identifier: MIT
 #
 
 {% for usb in usbguard_config %}
-allow id {{ usb.id }} serial "{{ usb.serial }}" name "{{ usb.name }}" hash "{{ usb.hash }}=" parent-hash "{{ usb.parent-hash }}" with-interface {{ usb.with-interface }} with-connect-type "{{ usb.connect-type }}"
+{{ usb.policy }} id {{ usb.id }} serial "{{ usb.serial }}" name "{{ usb.name }}" hash "{{ usb.hash }}" parent-hash "{{ usb.parent_hash }}" with-interface { {{ usb.with_interface }} } with-connect-type "{{ usb.connect_type }}"
 {% endfor %}
