@@ -20,5 +20,6 @@
     mode: '0600'
   become: true
   when: usbguard_config is defined
+  notify: "Restart usbguard"
   tags:
     - conf

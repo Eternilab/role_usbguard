@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2025 Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: MIT
+
+---
+- name: "Restart usbguard"
+  ansible.builtin.service:
+    name: rsyslog
+    state: restarted
+  become: true
