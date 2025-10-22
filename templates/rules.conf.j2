@@ -9,5 +9,24 @@ SPDX-License-Identifier: MIT
 #
 
 {% for usb in usbguard_config %}
-{{ usb.policy }} id {{ usb.id }} serial "{{ usb.serial }}" name "{{ usb.name }}" hash "{{ usb.hash }}" parent-hash "{{ usb.parent_hash }}" with-interface { {{ usb.with_interface }} } with-connect-type "{{ usb.connect_type }}"
+{{ usb.policy }} {% if usb.id is defined %}id {{ usb.id }}{% endif %}
+{% if usb.serial is defined %}serial "{{ usb.serial }}"{% endif %}
+{% if usb.name is defined %}name "{{ usb.name }}"{% endif %}
+{% if usb.hash is defined %} hash "{{ usb.hash }}"{% endif %}
+{% if usb.parent_hash is defined %} parent-hash "{{ usb.parent_hash }}"{% endif %}
+{% if usb.with_interface is defined %} with-interface { {{ usb.with_interface }} }{% endif %}
+{% if usb.connect_type is defined %} with-connect-type "{{ usb.connect_type }}"{% endif %}
+
 {% endfor %}
+
+# TMP allow all
+allow with-interface equals { 00:*:* }
+allow with-interface equals { 01:*:* }
+allow with-interface equals { 02:*:* }
+allow with-interface one-of { 03:00:01 03:01:01 03:00:02 03:01:02 }
+allow with-interface equals { 04:*:* }
+allow with-interface equals { 05:*:* }
+allow with-interface equals { 06:*:* }
+allow with-interface equals { 07:*:* }
+allow with-interface equals { 08:*:* }
+allow with-interface equals { 09:*:* }

@@ -3,7 +3,6 @@
 # SPDX-License-Identifier: MIT
 
 ---
-
 - name: "Be sure usbguard is installed (APT based)"
   ansible.builtin.apt:
     name: "{{ usbguard_apt_packages }}"
@@ -20,6 +19,7 @@
     mode: '0600'
   become: true
   when: usbguard_config is defined
-  notify: "Restart usbguard"
+  notify:
+    - "Restart usbguard"
   tags:
     - conf

@@ -5,6 +5,6 @@
 ---
 - name: "Restart usbguard"
   ansible.builtin.service:
-    name: rsyslog
+    name: usbguard
     state: restarted
   become: true
