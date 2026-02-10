@@ -12,14 +12,18 @@
   tags:
     - install
 
-- name: "Be sure usbguard is configured"
+### Configuration
+- name: "Be sure USBGUARD is configured"
   ansible.builtin.template:
-    src: rules.conf.j2
-    dest: /etc/usbguard/rules.d/usb.conf
+    src: "{{ item }}.j2"
+    dest: "{{ etc_path }}/usbguard/{{ item }}"
+    owner: root
+    group: "{{ root_group }}"
     mode: '0600'
+  loop: "{{ usbguard_filelist }}"
   become: true
-  when: usbguard_config is defined
   notify:
     - "Restart usbguard"
   tags:
     - conf
+

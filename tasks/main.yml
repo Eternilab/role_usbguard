@@ -7,3 +7,4 @@
   ansible.builtin.import_tasks: usbguard.yml
   tags:
     - usbguard
+
