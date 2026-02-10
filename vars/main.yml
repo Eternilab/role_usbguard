@@ -1,3 +1,7 @@
+# Copyright (C) 2025 Eternilab <support@eternilab.com>
+#
+# SPDX-License-Identifier: MIT
+
 usbguard_filelist:
   - rules.conf
   - usbguard-daemon.conf
