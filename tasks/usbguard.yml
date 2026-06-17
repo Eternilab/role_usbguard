@@ -26,3 +26,24 @@
     - "Restart usbguard"
   tags:
     - conf
+
+- name: "Enable service, usbguard ensure it is started and not masked"
+  ansible.builtin.systemd_service:
+    name: "{{ usbguard_service }}"
+    state: started
+    enabled: true
+    masked: false
+    #  Reload daemon as we change socket configuration
+    daemon_reload: true
+  become: true
+
+- name: "Enable service, usbguard-dbus when needed"
+  ansible.builtin.systemd_service:
+    name: "{{ usbguard_dbus_service }}"
+    state: started
+    enabled: true
+    masked: false
+    #  Reload daemon as we change socket configuration
+    daemon_reload: true
+  become: true
+  when: usbguard_dbus_enable

@@ -7,9 +7,12 @@ usbguard_apt_packages:
   - usbguard
   - usbguard-notifier
 usbguard_apt_state: latest
+usbguard_dbus_enable: true
+usbguard_service: "usbguard.service"
+usbguard_dbus_service: "usbguard-dbus.service"
 
 # Fill this structure with values from "usbguard list-devices" command
-# usbguard_config:
+usbguard_config: []
 #   - policy: allow
 #     id:
 #     serial:
